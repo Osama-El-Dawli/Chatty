@@ -1,11 +1,18 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, ToastAndroid } from 'react-native';
 import CustomTextField from '../../../components/CustomTextField';
 import CustomButton from '../../../components/CustomButton';
 import { CairoRegular } from '../../../utils/fonts';
 import { useFormik } from 'formik';
 import { registerSchema } from '../schemas/registerSchema';
+import { getAuthError, register } from '../../../services/authService';
+import CustomLoading from '../../../components/CustomLoading';
+import CustomModal from '../../../components/CustomModal';
+import { useNavigation } from '@react-navigation/native';
+import { useState } from 'react';
 
 export default function RegisterForm() {
+  const nav = useNavigation();
+  const [success, setSuccess] = useState(false);
   const {
     values,
     errors,
@@ -19,10 +26,16 @@ export default function RegisterForm() {
       name: '',
       email: '',
       password: '',
+      confirmPassword: '',
     },
     validationSchema: registerSchema,
-    onSubmit: async ({ name, email, password }) => {
-      console.log(name + email + password);
+    onSubmit: async formValues => {
+      try {
+        await register(formValues);
+        setSuccess(true);
+      } catch (error) {
+        ToastAndroid.show(getAuthError(error), ToastAndroid.SHORT);
+      }
     },
   });
   return (
@@ -61,11 +74,30 @@ export default function RegisterForm() {
         error={touched.password && errors.password}
         autoCapitalize="none"
       />
+      <CustomTextField
+        icon="lock"
+        placeholder="Confirm Password"
+        style={styles.input}
+        isPassword
+        value={values.confirmPassword}
+        onChangeText={handleChange('confirmPassword')}
+        onBlur={handleBlur('confirmPassword')}
+        error={touched.confirmPassword && errors.confirmPassword}
+        autoCapitalize="none"
+      />
       <CustomButton
         onPress={handleSubmit}
         disabled={isSubmitting}
         style={styles.btn}
         text={'Register'}
+      />
+      <CustomLoading visible={isSubmitting} />
+      <CustomModal
+        visible={success}
+        onPress={() => {
+          setSuccess(false);
+          nav.goBack();
+        }}
       />
     </View>
   );

@@ -17,7 +17,7 @@ export default function RegisterScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <ScrollView
-        style={styles.container}
+        contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
@@ -54,8 +54,7 @@ const styles = StyleSheet.create({
   },
   haveAccount: {
     flexDirection: 'row',
-    marginTop: 32,
-    paddingBottom: 24,
+    paddingBottom: 20,
     alignSelf: 'center',
   },
   haveAccountText: {

@@ -1,11 +1,16 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, ToastAndroid } from 'react-native';
 import CustomButton from '../../../components/CustomButton';
 import CustomTextField from '../../../components/CustomTextField';
 import { CairoRegular } from '../../../utils/fonts';
 import { useFormik } from 'formik';
 import { loginSchema } from '../schemas/loginSchema';
+import { getAuthError, login } from '../../../services/authService';
+import CustomLoading from '../../../components/CustomLoading';
+import { useDispatch } from 'react-redux';
+import { setUser } from '../redux/userSlice';
 
 export default function LoginForm() {
+  const dispatch = useDispatch();
   const {
     values,
     errors,
@@ -17,9 +22,14 @@ export default function LoginForm() {
   } = useFormik({
     initialValues: { email: '', password: '' },
     validationSchema: loginSchema,
-    onSubmit: async ({ email, password }) => {
-      console.log(email);
-      console.log(password);
+    onSubmit: async formValues => {
+      try {
+        const data = await login(formValues);
+        dispatch(setUser(data));
+        ToastAndroid.show('Login Successfully', ToastAndroid.SHORT);
+      } catch (error) {
+        ToastAndroid.show(getAuthError(error), ToastAndroid.SHORT);
+      }
     },
   });
   return (
@@ -54,6 +64,7 @@ export default function LoginForm() {
         onPress={handleSubmit}
         disabled={isSubmitting}
       />
+      <CustomLoading visible={isSubmitting} />
     </View>
   );
 }
