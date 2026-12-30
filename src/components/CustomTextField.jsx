@@ -4,62 +4,57 @@ import { CairoRegular } from '../utils/fonts';
 import { useState } from 'react';
 
 export default function CustomTextField({
-  placeholder,
+  icon,
   isPassword = false,
-  value,
-  onChange,
   style,
+  error,
+  onFocus,
+  onBlur,
+  ...props
 }) {
-  const [visible, setVisible] = useState(true);
+  const [hidden, setHidden] = useState(isPassword);
   const [focus, setFocus] = useState(false);
+
+  const borderColor = error ? '#D32F2F' : focus ? '#5A0FC8' : '#3D3D3D';
+
   return (
-    <View
-      style={[
-        style,
-        styles.container,
-        { borderColor: focus ? '#5A0FC8' : '#3D3D3D' },
-      ]}
-    >
-      <Icon color={'#6e6e6e'} name={isPassword ? 'lock' : 'mail'} size={24} />
-      <TextInput
-        secureTextEntry={visible}
-        style={[styles.input]}
-        value={value}
-        placeholder={placeholder}
-        onChange={onChange}
-        cursorColor={'#5A0FC8'}
-        selectionHandleColor={'#5A0FC8'}
-        onFocus={() => setFocus(true)}
-        onBlur={() => setFocus(false)}
-      />
-      {isPassword ? (
-        visible ? (
+    <View style={[styles.wrapper, style]}>
+      <View style={[styles.container, { borderColor }]}>
+        <Icon color="#6e6e6e" name={icon} size={24} />
+        <TextInput
+          {...props}
+          style={styles.input}
+          secureTextEntry={hidden}
+          cursorColor="#5A0FC8"
+          selectionHandleColor="#5A0FC8"
+          onFocus={e => {
+            setFocus(true);
+            onFocus?.(e);
+          }}
+          onBlur={e => {
+            setFocus(false);
+            onBlur?.(e);
+          }}
+        />
+        {isPassword && (
           <Icon
             hitSlop={8}
-            onPress={() => {
-              setVisible(!visible);
-            }}
+            onPress={() => setHidden(prev => !prev)}
+            name={hidden ? 'visibility-off' : 'visibility'}
             size={24}
-            color={'#6e6e6e'}
-            name={'visibility-off'}
+            color="#6e6e6e"
           />
-        ) : (
-          <Icon
-            hitSlop={8}
-            onPress={() => {
-              setVisible(!visible);
-            }}
-            name={'visibility'}
-            size={24}
-            color={'#6e6e6e'}
-          />
-        )
-      ) : null}
+        )}
+      </View>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  wrapper: {
+    width: '100%',
+  },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -73,5 +68,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: CairoRegular,
     fontSize: 18,
+  },
+  error: {
+    color: '#D32F2F',
+    fontFamily: CairoRegular,
+    fontSize: 12,
+    marginTop: 4,
   },
 });

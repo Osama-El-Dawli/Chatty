@@ -1,5 +1,6 @@
 import SplashScreen from '../features/splash/SplashScreen';
 import LoginScreen from '../features/auth/LoginScreen';
+import RegisterScreen from '../features/auth/RegisterScreen';
 
 export const screens = [
   {
@@ -9,5 +10,9 @@ export const screens = [
   {
     name: 'login',
     component: LoginScreen,
+  },
+  {
+    name: 'register',
+    component: RegisterScreen,
   },
 ];

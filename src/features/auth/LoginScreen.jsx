@@ -3,13 +3,17 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   ScrollView,
+  Pressable,
+  Text,
 } from 'react-native';
-import Header from '../../assets/svgs/header.svg';
-import { CairoBold } from '../../utils/fonts';
-import Animated, { FadeInUp } from 'react-native-reanimated';
+import { CairoRegular, CairoSemiBold } from '../../utils/fonts';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import LoginForm from './components/LoginForm';
+import { useNavigation } from '@react-navigation/native';
+import Header from './components/Header';
 
 export default function LoginScreen() {
+  const nav = useNavigation();
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <ScrollView
@@ -17,18 +21,28 @@ export default function LoginScreen() {
         showsVerticalScrollIndicator={false}
         style={styles.container}
       >
-        <View style={{ alignItems: 'center' }}>
-          <Animated.View entering={FadeInUp.duration(800)}>
-            <Header />
-          </Animated.View>
-          <Animated.Text
-            entering={FadeInUp.delay(400).duration(600)}
-            style={styles.appName}
-          >
-            Chatty
-          </Animated.Text>
-        </View>
+        <Header />
         <LoginForm />
+        <Animated.View
+          style={styles.haveAccount}
+          entering={FadeInDown.delay(500).duration(800)}
+        >
+          <Text style={styles.haveAccountText}>don't have account? </Text>
+          <Pressable
+            onPress={() => {
+              nav.navigate('register');
+            }}
+          >
+            <Text
+              style={[
+                styles.haveAccountText,
+                { color: '#5A0FC8', fontFamily: CairoSemiBold },
+              ]}
+            >
+              Sign Up
+            </Text>
+          </Pressable>
+        </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -38,14 +52,15 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
   },
-  header: {
-    position: 'relative',
+  haveAccount: {
+    flexDirection: 'row',
+    marginTop: 32,
+    paddingBottom: 24,
+    alignSelf: 'center',
   },
-  appName: {
-    color: '#fff',
-    fontSize: 80,
-    fontFamily: CairoBold,
-    top: 60,
-    position: 'absolute',
+  haveAccountText: {
+    fontFamily: CairoRegular,
+    fontSize: 14,
+    color: '#2A2A2A',
   },
 });
