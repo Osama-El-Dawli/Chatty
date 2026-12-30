@@ -6,12 +6,7 @@ import {
   signOut,
   updateProfile,
 } from '@react-native-firebase/auth';
-import {
-  doc,
-  getDoc,
-  getFirestore,
-  setDoc,
-} from '@react-native-firebase/firestore';
+import { getData, setData } from './firestoreServices';
 
 export async function register({ name, email, password }) {
   const { user } = await createUserWithEmailAndPassword(
@@ -22,10 +17,10 @@ export async function register({ name, email, password }) {
 
   try {
     await updateProfile(user, { displayName: name.trim() });
-    await setDoc(doc(getFirestore(), 'users', user.uid), {
-      uid: user.uid,
-      name: name.trim(),
-      email: user.email,
+    await setData({
+      path: 'users',
+      id: user.uid,
+      data: { uid: user.uid, name: name.trim(), email: user.email },
     });
   } catch (error) {
     await deleteUser(user);
@@ -42,8 +37,7 @@ export async function login({ email, password }) {
   );
 
   try {
-    const snapshot = await getDoc(doc(getFirestore(), 'users', user.uid));
-    return snapshot.exists() ? snapshot.data() : null;
+    return await getData({ path: 'users', id: user.uid });
   } catch (error) {
     await signOut(getAuth());
     throw error;
