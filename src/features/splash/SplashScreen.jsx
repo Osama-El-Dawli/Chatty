@@ -4,7 +4,7 @@ import LottieView from 'lottie-react-native';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from 'react-redux';
-import { getData } from '../../services/firestoreServices';
+import { getDataById } from '../../services/firestoreServices';
 import { getAuth } from '@react-native-firebase/auth';
 import { setUser } from '../auth/redux/userSlice';
 
@@ -21,7 +21,7 @@ export default function SplashScreen() {
         onAnimationFinish={async () => {
           const loggedIn = await AsyncStorage.getItem('isLoggedIn');
           if (loggedIn === 'true') {
-            const userData = await getData({
+            const userData = await getDataById({
               path: 'users',
               id: getAuth().currentUser.uid,
             });

@@ -3,8 +3,16 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { CairoBold } from '../../../utils/fonts';
 import HomeSearchBar from './HomeSearchBar';
 import Animated, { FadeInUp } from 'react-native-reanimated';
+import { logout } from '../../../services/authService';
+import { useDispatch } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { clearUser } from '../../auth/redux/userSlice';
 
 export default function HomeHeader() {
+  const dispatch = useDispatch();
+  const nav = useNavigation();
+
   return (
     <Animated.View entering={FadeInUp.duration(800)} style={styles.header}>
       <View style={styles.headerRow}>
@@ -16,7 +24,16 @@ export default function HomeHeader() {
           size={30}
           color={'#fff'}
         />
-        <Pressable onPress={() => {}} hitSlop={8} style={styles.profile}>
+        <Pressable
+          onPress={() => {
+            logout();
+            dispatch(clearUser());
+            AsyncStorage.setItem('isLoggedIn', 'false');
+            nav.replace('login');
+          }}
+          hitSlop={8}
+          style={styles.profile}
+        >
           <Icon name={'person'} size={30} color={'#fff'} />
         </Pressable>
       </View>

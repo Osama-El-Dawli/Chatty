@@ -6,7 +6,7 @@ import {
   signOut,
   updateProfile,
 } from '@react-native-firebase/auth';
-import { getData, setData } from './firestoreServices';
+import { getDataById, setData } from './firestoreServices';
 
 export async function register({ name, email, password }) {
   const { user } = await createUserWithEmailAndPassword(
@@ -37,7 +37,7 @@ export async function login({ email, password }) {
   );
 
   try {
-    return await getData({ path: 'users', id: user.uid });
+    return await getDataById({ path: 'users', id: user.uid });
   } catch (error) {
     await signOut(getAuth());
     throw error;

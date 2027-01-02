@@ -3,10 +3,10 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { CairoRegular, CairoSemiBold } from '../../../utils/fonts';
 
 export default function ChatItem({
-  name = 'Osama',
-  lastMessage = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit,',
-  time = '10 min',
-  unread = 2,
+  name = 'User Name',
+  lastMessage = 'Start chatting with your friends now!',
+  time = '',
+  unread = 0,
   onPress,
 }) {
   return (

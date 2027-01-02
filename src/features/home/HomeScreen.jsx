@@ -1,17 +1,18 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import HomeHeader from './components/HomeHeader';
-import ChatItem from './components/ChatItem';
+import UsersList from './components/UsersList';
 
 export default function HomeScreen() {
   return (
-    <View>
+    <View style={styles.container}>
       <HomeHeader />
-      <ChatItem />
-      <ChatItem />
+      <UsersList />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {},
+  container: {
+    flex: 1,
+  },
 });
